@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>小土豆2岁生活指南</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; font-size: 15px; line-height: 1.7; overflow: hidden; height: 100vh; }
+
+/* 顶部导航 */
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: linear-gradient(135deg, #ff9a56, #ff6b35); padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top)); box-shadow: 0 2px 10px rgba(255,107,53,0.3); }
+.header h1 { color: #fff; font-size: 18px; text-align: center; font-weight: 600; }
+.header .subtitle { color: rgba(255,255,255,0.85); font-size: 12px; text-align: center; margin-top: 2px; }
+
+/* 底部 Tab 栏 */
+.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; display: flex; border-top: 1px solid #e8e8e8; padding-bottom: max(4px, env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; cursor: pointer; transition: all 0.2s; }
+.tab-item.active { color: #ff6b35; }
+.tab-item .tab-icon { font-size: 20px; margin-bottom: 2px; }
+.tab-item .tab-label { font-size: 10px; white-space: nowrap; }
+
+/* 内容区 */
+.content { position: fixed; top: 0; left: 0; right: 0; bottom: 0; padding-top: 72px; padding-bottom: 60px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.page { display: none; padding: 16px; padding-bottom: 30px; }
+.page.active { display: block; }
+
+/* 卡片样式 */
+.card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.card-title { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.card-title .icon { font-size: 20px; }
+
+/* 特征标签 */
+.trait-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.trait-tag { background: #fff3e0; border: 1px solid #ffb74d; border-radius: 20px; padding: 4px 12px; font-size: 13px; color: #e65100; }
+
+/* 科普区 */
+.science-box { background: #fdf8f0; border-left: 4px solid #ff9800; border-radius: 8px; padding: 12px; margin: 10px 0; font-size: 14px; }
+.science-box strong { color: #e65100; }
+
+/* 场景卡 */
+.scene-card { background: #fff; border-radius: 12px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.scene-header { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 12px 16px; }
+.scene-header h3 { font-size: 15px; margin-bottom: 2px; }
+.scene-header .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.scene-header .tag { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+.scene-body { padding: 14px 16px; }
+.scene-behavior { color: #666; font-size: 13px; margin-bottom: 8px; padding: 8px; background: #f9f9f9; border-radius: 6px; }
+.scene-why { background: #f3e5f5; border-radius: 6px; padding: 10px; margin: 8px 0; font-size: 13px; color: #6a1b9a; }
+.scene-wrong { background: #ffebee; border-left: 3px solid #ef5350; border-radius: 6px; padding: 10px; margin: 8px 0; font-size: 13px; color: #c62828; }
+
+/* 怎么说/怎么做 区块 */
+.section-label { font-size: 14px; font-weight: 600; margin-top: 12px; margin-bottom: 6px; padding-bottom: 4px; }
+.section-label.say { color: #1565c0; border-bottom: 2px dashed #bbdefb; }
+.section-label.do { color: #e65100; border-bottom: 2px dashed #ffe0b2; }
+.action-item { display: flex; gap: 8px; margin: 6px 0; font-size: 14px; line-height: 1.6; }
+.action-item .dot-say { color: #1976d2; font-weight: bold; }
+.action-item .dot-do { color: #e65100; font-weight: bold; }
+.action-item .text { flex: 1; }
+
+/* 提示/警告框 */
+.tip-box { background: #e8f5e9; border-radius: 6px; padding: 10px; margin: 8px 0; font-size: 13px; color: #2e7d32; }
+.warn-box { background: #fff3e0; border-radius: 6px; padding: 10px; margin: 8px 0; font-size: 13px; color: #e65100; }
+
+/* 原则卡 */
+.principle-card { background: linear-gradient(135deg, #fff8e1, #fff3e0); border: 1px solid #ffe082; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.principle-card .num { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; background: #ff9800; color: #fff; border-radius: 50%; font-size: 12px; font-weight: bold; margin-right: 8px; }
+
+/* 禁忌卡 */
+.taboo-card { background: #fff; border: 1px solid #ef9a9a; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.taboo-item { display: flex; gap: 8px; margin: 8px 0; font-size: 14px; color: #c62828; }
+
+/* 推荐阅读 */
+.book-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.book-item:last-child { border-bottom: none; }
+.book-title { font-weight: 600; font-size: 14px; color: #333; }
+.book-author { font-size: 12px; color: #999; }
+.book-desc { font-size: 12px; color: #666; margin-top: 2px; }
+
+/* 页面指示器 */
+.page-indicator { text-align: center; padding: 16px; color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- 顶部 -->
+<div class="header">
+  <h1>🥔 小土豆2岁生活指南</h1>
+  <div class="subtitle">基于儿童发展心理学 · 1岁半~2岁半</div>
+</div>
+
+<!-- 内容区 -->
+<div class="content">
+
+<!-- ========== 第1页：理解他 ========== -->
+<div class="page active" id="page-understand">
+  <div class="card">
+    <div class="card-title"><span class="icon">🧠</span> 这个阶段到底怎么了</div>
+    <div class="science-box">
+      <p>1岁半到2岁半是<strong>「自主性 vs 羞耻/怀疑」</strong>的关键阶段（Erikson, 1950）。孩子意识到「我」是一个独立的人，拼命想要证明自己能做主。</p>
+      <p style="margin-top:8px;">这不是叛逆，是<strong>自我意识的正常爆发</strong>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">❓</span> 为什么讲道理没用</div>
+    <p style="font-size:14px;">前额叶皮层（负责情绪调节和理性思考）要到25岁才完全成熟，1-2岁时几乎不工作。情绪上来时大脑处于「战斗-逃跑」模式，<strong>完全听不进道理</strong>。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🥔</span> 小土豆的9大特征（全部正常！）</div>
+    <div class="trait-list">
+      <span class="trait-tag">❶ 说不要 → 练自主权</span>
+      <span class="trait-tag">❷ 一点就炸 → 前额叶未发育</span>
+      <span class="trait-tag">❸ 自我中心 → 心智理论未形成</span>
+      <span class="trait-tag">❹ 认死理 → 秩序敏感期</span>
+      <span class="trait-tag">❺ 对着干 → 试探边界</span>
+      <span class="trait-tag">❻ 情绪快 → 杏仁核主导</span>
+      <span class="trait-tag">❼ 占有欲强 → 物权意识萌芽</span>
+      <span class="trait-tag">❽ 打人咬人 → 语言跟不上</span>
+      <span class="trait-tag">❾ 事事自己来 → 自主性爆发</span>
+    </div>
+    <div class="science-box" style="margin-top:10px;">
+      <strong>一句话：</strong>不是变坏了，是自我意识爆发 + 语言跟不上情绪 + 不会表达只能闹。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📖</span> 为什么不会分享</div>
+    <p style="font-size:14px;"><strong>心智理论</strong>（Theory of Mind）要到3-4岁才形成。1岁9个月的孩子无法理解「别人也想要」，强迫分享只会让他更恐惧失去。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔒</span> 为什么认死理</div>
+    <p style="font-size:14px;"><strong>秩序敏感期</strong>（Montessori）让孩子依赖固定的环境和流程来获得安全感。可预测的秩序 = 安全。被打乱 = 世界崩塌。</p>
+  </div>
+
+  <div class="page-indicator">— 第 1/5 页 · 理解他 —</div>
+</div>
+
+<!-- ========== 第2页：核心方法 ========== -->
+<div class="page" id="page-method">
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> 四个核心原则</div>
+  </div>
+
+  <div class="principle-card">
+    <p><span class="num">1</span><strong>共情先行</strong></p>
+    <p style="font-size:13px; margin-top:4px; color:#666;">先给情绪命名（"你很生气"），再谈行为。情绪被接纳后对抗减半。<br><em>— Gottman 情绪教练法</em></p>
+  </div>
+  <div class="principle-card">
+    <p><span class="num">2</span><strong>有限选择</strong></p>
+    <p style="font-size:13px; margin-top:4px; color:#666;">给两个都可以的选项，不给"要不要"的问题。让他有"我做主"的感觉。<br><em>— Adler/Dreikurs 正向教养</em></p>
+  </div>
+  <div class="principle-card">
+    <p><span class="num">3</span><strong>温柔而坚定</strong></p>
+    <p style="font-size:13px; margin-top:4px; color:#666;">语气软、态度硬。共情情绪，但不合理要求不妥协，哭闹也不改规矩。<br><em>— Baumrind 权威型教养</em></p>
+  </div>
+  <div class="principle-card">
+    <p><span class="num">4</span><strong>游戏是第一语言</strong></p>
+    <p style="font-size:13px; margin-top:4px; color:#666;">1岁多不懂道理，但天生懂游戏。把指令变成游戏，配合率飙升。<br><em>— Harvey Karp「最快乐的学步儿」</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span> 安抚四步法（崩溃时通用）</div>
+    <div class="action-item"><span class="dot-do">①</span><span class="text">蹲下 + 平视 — 降低威胁感</span></div>
+    <div class="action-item"><span class="dot-do">②</span><span class="text">命名情绪 — "你很生气/很难过"</span></div>
+    <div class="action-item"><span class="dot-do">③</span><span class="text">陪伴等待 — "爸爸在这里陪你"</span></div>
+    <div class="action-item"><span class="dot-do">④</span><span class="text">情绪落地后再引导下一步</span></div>
+  </div>
+
+  <div class="taboo-card">
+    <div class="card-title" style="color:#c62828;"><span class="icon">🚫</span> 五个绝对不做</div>
+    <div class="taboo-item"><span>❌</span><span>不吼不骂不吓唬（"大灰狼来了"会造成真实恐惧）</span></div>
+    <div class="taboo-item"><span>❌</span><span>不当众训斥（保护尊严）</span></div>
+    <div class="taboo-item"><span>❌</span><span>不哭闹就妥协（妥协一次=教他哭闹有用）</span></div>
+    <div class="taboo-item"><span>❌</span><span>不强迫分享（1岁9个月没有分享的心智基础）</span></div>
+    <div class="taboo-item"><span>❌</span><span>不说"妈妈走了不管你了"（激活分离焦虑）</span></div>
+  </div>
+
+  <div class="page-indicator">— 第 2/5 页 · 核心方法 —</div>
+</div>
+
+<!-- ========== 第3页：日常场景（上） ========== -->
+<div class="page" id="page-daily1">
+
+  <!-- 起床 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <h3>☀️ 起床</h3>
+      <div class="tags"><span class="tag">7:00-8:00</span><span class="tag">情绪来得快</span><span class="tag">认死理</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-behavior">😤 典型表现：醒来暴哭、不让碰、不肯穿衣服</div>
+      <div class="scene-wrong">❌ "快起来！再不起迟到了！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"小土豆醒啦～还没睡饱有点不开心对不对？爸爸抱抱你。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"今天穿小恐龙的还是小汽车的？你来选！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"小火车要出发了～呜呜呜！先穿上轮子才能开！"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不急穿衣，先给2-3分钟身体接触（抱/搂/拍背）</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">把衣服拿到面前让他手指选择</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">顺着他的起床流程偏好，不随意打乱秩序</span></div>
+    </div>
+  </div>
+
+  <!-- 洗手刷牙 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <h3>🧼 洗手 · 洗脸 · 刷牙</h3>
+      <div class="tags"><span class="tag">起床后/饭前后</span><span class="tag">事事自己来</span><span class="tag">说不要</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-behavior">😤 典型表现：不要洗、跑开、要自己开水龙头、抢牙刷</div>
+      <div class="scene-wrong">❌ "手脏了快来洗！你自己洗不干净！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"小土豆自己开水龙头好不好？你来按！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"自己挤泡泡！哇挤出来了，好厉害！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">刷牙："你先刷，刷好了爸爸检查有没有小虫虫躲起来"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">给他专属小板凳站洗手台前</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">让他操控水龙头/挤洗手液（满足自主需求）</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">刷牙分两步：先让他自己刷30s，再接手补刷</span></div>
+    </div>
+  </div>
+
+  <!-- 吃饭 -->
+  <div class="scene-card">
+    <div class="scene-header">
+      <h3>🍚 吃饭</h3>
+      <div class="tags"><span class="tag">三餐</span><span class="tag">说不要</span><span class="tag">自己来</span><span class="tag">一点就炸</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-behavior">😤 典型表现：不吃、要下桌、扔食物、非要自己用勺</div>
+      <div class="scene-wrong">❌ "再不吃就没饭吃了！" / 追着喂 / 看动画片喂</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"先吃小蛋蛋还是先吃小面条？你指！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"小土豆自己舀！哇，舀到了！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">不吃时："好，你吃饱了。下桌了到下顿没有零食哦。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">扔食物："食物是用来吃的。再扔一次爸爸帮你收了。"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">给他自己的勺子+你手里一把轮流来，铺餐垫兜底</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不吃就温柔收走，不追喂不焦虑</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">扔食物第二次：温柔收盘，本餐结束</span></div>
+      <div class="tip-box">💡 Satter原则：大人决定「吃什么/何时/哪里吃」；孩子决定「吃不吃/吃多少」</div>
+    </div>
+  </div>
+
+  <!-- 喝水 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #43a047, #66bb6a);">
+      <h3>🥤 喝水</h3>
+      <div class="tags"><span class="tag">全天</span><span class="tag">说不要</span><span class="tag">自己来</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-wrong">❌ "你怎么又不喝水！"（追问 → 必得「不要」）</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">不问"要不要"，直接："来干杯！咕噜咕噜～"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">想用大人杯："好，用爸爸的杯子喝一口试试！"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">水杯放固定位置，他够得到，渴了自取</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">大人喝水时夸张"好好喝"，他会模仿</span></div>
+    </div>
+  </div>
+
+  <!-- 上马桶 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #43a047, #66bb6a);">
+      <h3>🚽 上马桶 / 换尿布</h3>
+      <div class="tags"><span class="tag">全天</span><span class="tag">说不要</span><span class="tag">认死理</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-wrong">❌ "怎么又尿裤子！快去坐！"（羞耻感 → 更抗拒）</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"要不要坐一下小马桶？不拉也没关系。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"坐马桶的时候看车车书还是唱歌？"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">成功时："哇！小土豆自己拉出来了！好棒！"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">拒绝时不强迫，过5分钟再轻描淡写问一次</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">成功后拍手/贴贴纸，正向反馈</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">换尿布不配合：改站立换，减少被控制感</span></div>
+      <div class="tip-box">💡 AAP建议：孩子主动表达"想去"/"讨厌湿"才是准备好了。不急！</div>
+    </div>
+  </div>
+
+  <div class="page-indicator">— 第 3/5 页 · 日常场景（上）—</div>
+</div>
+
+<!-- ========== 第4页：日常场景（下） ========== -->
+<div class="page" id="page-daily2">
+
+  <!-- 出门 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
+      <h3>👟 穿鞋出门</h3>
+      <div class="tags"><span class="tag">出门前</span><span class="tag">自己来</span><span class="tag">认死理</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-wrong">❌ "穿反了！给我，我来！" / "再不穿就不出门了！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"今天穿这双还是那双？小土豆选！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">穿反了："哇自己穿上了！好棒！走两步试试？"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">安全座椅："坐好了车才能开。带小熊还是小车车一起？"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">只拿2双鞋让选，不开放式问</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">穿反不纠正（不影响安全就行）</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">安全座椅拒绝→温柔直接扣好，不谈判</span></div>
+      <div class="warn-box">⚠️ 安全问题没有谈判空间：安全座椅、过马路牵手——直接温柔执行</div>
+    </div>
+  </div>
+
+  <!-- 户外 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
+      <h3>🌳 户外活动</h3>
+      <div class="tags"><span class="tag">户外</span><span class="tag">对着干</span><span class="tag">占有欲</span></div>
+    </div>
+    <div class="scene-body">
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">牵手："我们手拉手变成小火车！呜呜呜～"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">别人碰他玩具："这是小土豆的，不想给别人没关系。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">想要别人的："那是小哥哥的，我们问问他愿不愿意。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">喝水直接递："来喝一口！跑了好多出汗了。"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">挣脱跑向危险：直接抱起，不谈判</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不强迫分享玩具，对其他家长微笑解释就好</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">出门前水壶装满，途中主动递不问"要不要"</span></div>
+    </div>
+  </div>
+
+  <!-- 回家 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
+      <h3>🏠 不肯回家</h3>
+      <div class="tags"><span class="tag">回家时</span><span class="tag">说不要</span><span class="tag">一点就炸</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-why">🧠 1岁多没有时间概念，"再玩5分钟"毫无意义。需要具体次数倒计时。</div>
+      <div class="scene-wrong">❌ "走了！再不走我自己走了不管你了！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">出门前："滑梯玩5次就回家吃好吃的。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"还有2次！1次！最后1次了～和滑梯拜拜！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">崩溃时："我知道你还想玩。但说好了就是说好了。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">转移："回家路上数几只小狗狗？"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">用具体次数约定（非时间）</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">每玩一次大声数"第X次啦！"</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">到了就执行，崩溃就平静抱走</span></div>
+      <div class="tip-box">💡 核心三步：提前约定→倒计时→温柔执行。3-5次后他会接受。</div>
+    </div>
+  </div>
+
+  <!-- 洗澡 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #5c6bc0, #7986cb);">
+      <h3>🛁 洗澡</h3>
+      <div class="tags"><span class="tag">19:00-20:00</span><span class="tag">说不要</span><span class="tag">自己来</span></div>
+    </div>
+    <div class="scene-body">
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"带小黄鸭洗还是带小鲨鱼洗？你选！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">洗头："你自己拿花洒！闭眼数到3就好～"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">不出来："再玩2下水就出来涂香香的乳液～"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">准备2-3个洗澡玩具让他每次选</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">洗头给他拿花洒的控制权/用洗头帽</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不肯出来时提前2次预告，不突然拔人</span></div>
+    </div>
+  </div>
+
+  <!-- 睡觉 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #5c6bc0, #7986cb);">
+      <h3>🌙 睡觉</h3>
+      <div class="tags"><span class="tag">20:30-21:30</span><span class="tag">说不要</span><span class="tag">执念强</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-why">🧠 拖延不是不困，是分离焦虑——睡觉=和你分开。固定流程=可预测的安全。</div>
+      <div class="scene-wrong">❌ "赶紧睡！再磨蹭我走了！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"现在第几步了？讲故事！讲哪本？这本还是那本？"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">要水："好，最后喝一口。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"身体要休息了，爸爸拍拍你，闭眼试试。"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text"><strong>固定睡前流程</strong>：洗澡→穿睡衣→喝奶→刷牙→故事2本→关灯→拍背</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">提前把水杯放床头，温柔限定"最后一次"</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">睡前30min：关电视、暗灯、放慢语速</span></div>
+      <div class="tip-box">💡 仪式感固定后3-7天入睡阻力显著下降</div>
+    </div>
+  </div>
+
+  <div class="page-indicator">— 第 4/5 页 · 日常场景（下）—</div>
+</div>
+
+<!-- ========== 第5页：突发场景 ========== -->
+<div class="page" id="page-emergency">
+
+  <!-- 崩溃 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #e53935, #ef5350);">
+      <h3>😭 情绪崩溃 / 大哭打滚</h3>
+      <div class="tags"><span class="tag">随时</span><span class="tag">前额叶未发育</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-why">🧠 崩溃不是任性，是神经系统过载，他自己也不想这样。</div>
+      <div class="scene-wrong">❌ "别哭了！再哭我生气了！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"小土豆很生气/很难过对不对？"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"爸爸在这里陪着你。哭一会儿没关系。"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">蹲下平视，安静陪在旁边</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不讲道理、不催促、不围观</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">等哭声减弱、身体放松后再沟通</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">公共场合可以抱到安静角落处理</span></div>
+      <div class="warn-box">⚠️ 崩溃时讲道理 = 白费，要等情绪落地后再教育</div>
+    </div>
+  </div>
+
+  <!-- 打人 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #e53935, #ef5350);">
+      <h3>👊 打人 · 咬人 · 抓人</h3>
+      <div class="tags"><span class="tag">随时</span><span class="tag">语言跟不上情绪</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-why">🧠 词汇量不够表达情绪→身体动作是唯一出口，不是暴力倾向。</div>
+      <div class="scene-wrong">❌ 打回去 / "你再打试试！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"不可以打人。打人会疼的。"（简短坚定）</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"你生气可以说：不要！不喜欢！"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">安抚被打的人让他看到："打疼了，帮你揉揉。"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">第一时间抓住手/挡住嘴阻止</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">给替代行为示范：跺脚/拍枕头</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">每次都重复同样流程，持续2-4周见效</span></div>
+    </div>
+  </div>
+
+  <!-- 占有欲 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0);">
+      <h3>🧸 "我的！" / "妈妈只能抱我！"</h3>
+      <div class="tags"><span class="tag">随时</span><span class="tag">物权意识萌芽</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-wrong">❌ "不能这么自私！要学会分享！"</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"对，这是小土豆的。没人会抢走。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"妈妈最爱小土豆。抱一下弟弟马上回来抱你。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"你把小车给他，他的积木给你玩？"（交换）</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">先确认物权→安全感是分享的前提</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">抱别人后一定兑现"回来抱你"</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">用"交换"代替"分享"，更容易接受</span></div>
+    </div>
+  </div>
+
+  <!-- 秩序 -->
+  <div class="scene-card">
+    <div class="scene-header" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0);">
+      <h3>🔒 认死理 / 秩序执念</h3>
+      <div class="tags"><span class="tag">随时</span><span class="tag">秩序敏感期</span></div>
+    </div>
+    <div class="scene-body">
+      <div class="scene-behavior">😤 必须走这条路 / 东西放原位 / 流程不能变</div>
+      <p class="section-label say">🗣️ 怎么说</p>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">必须变时："今天这条路在修，走旁边那条。"</span></div>
+      <div class="action-item"><span class="dot-say">•</span><span class="text">"爸爸知道你喜欢那条路，有点不开心对不对？"</span></div>
+      <p class="section-label do">🤲 怎么做</p>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">能满足的尽量满足（走同一条路、固定位置…）</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">必须变时提前通知，不搞突然袭击</span></div>
+      <div class="action-item"><span class="dot-do">•</span><span class="text">不嘲笑——对你无所谓，对他是天塌了</span></div>
+      <div class="tip-box">💡 秩序敏感期是暂时的。满足→安全感充足→自然过渡</div>
+    </div>
+  </div>
+
+  <div class="page-indicator">— 第 5/5 页 · 突发场景 —</div>
+</div>
+
+</div><!-- end content -->
+
+<!-- 底部Tab栏 -->
+<div class="tab-bar">
+  <div class="tab-item active" onclick="switchPage('understand')">
+    <span class="tab-icon">🧠</span>
+    <span class="tab-label">理解他</span>
+  </div>
+  <div class="tab-item" onclick="switchPage('method')">
+    <span class="tab-icon">🛡️</span>
+    <span class="tab-label">方法论</span>
+  </div>
+  <div class="tab-item" onclick="switchPage('daily1')">
+    <span class="tab-icon">☀️</span>
+    <span class="tab-label">日常上</span>
+  </div>
+  <div class="tab-item" onclick="switchPage('daily2')">
+    <span class="tab-icon">🌙</span>
+    <span class="tab-label">日常下</span>
+  </div>
+  <div class="tab-item" onclick="switchPage('emergency')">
+    <span class="tab-icon">🆘</span>
+    <span class="tab-label">突发</span>
+  </div>
+</div>
+
+<script>
+function switchPage(pageId) {
+  // 切换页面
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  // 切换Tab高亮
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  // 滚到顶部
+  document.querySelector('.content').scrollTop = 0;
+}
+
+// 支持左右滑动切换
+let touchStartX = 0;
+let touchEndX = 0;
+const pages = ['understand', 'method', 'daily1', 'daily2', 'emergency'];
+
+document.querySelector('.content').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.querySelector('.content').addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  const diff = touchStartX - touchEndX;
+  if (Math.abs(diff) < 80) return; // 滑动距离太短忽略
+
+  const currentIdx = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
+  let newIdx = currentIdx;
+  if (diff > 0 && currentIdx < pages.length - 1) newIdx = currentIdx + 1; // 左滑→下一页
+  if (diff < 0 && currentIdx > 0) newIdx = currentIdx - 1; // 右滑→上一页
+
+  if (newIdx !== currentIdx) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pages[newIdx]).classList.add('active');
+    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-item')[newIdx].classList.add('active');
+    document.querySelector('.content').scrollTop = 0;
+  }
+}, {passive: true});
+</script>
+
+</body>
+</html>
+
