@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>小土豆2岁生活指南</title>
+<title>小土豆2岁行为指南(尝鲜版)</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; font-size: 15px; line-height: 1.7; overflow: hidden; height: 100vh; }
@@ -16,11 +16,22 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 .header .subtitle { color: rgba(255,255,255,0.85); font-size: 12px; text-align: center; margin-top: 2px; }
 
 /* 底部 Tab 栏 */
-.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; display: flex; border-top: 1px solid #e8e8e8; padding-bottom: max(4px, env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
-.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; cursor: pointer; transition: all 0.2s; }
+.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: #fff; display: flex; border-top: 1px solid #e8e8e8; padding-bottom: max(4px, env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; cursor: pointer; transition: all 0.2s; position: relative; }
 .tab-item.active { color: #ff6b35; }
 .tab-item .tab-icon { font-size: 20px; margin-bottom: 2px; }
 .tab-item .tab-label { font-size: 10px; white-space: nowrap; }
+
+/* 弹出子菜单 */
+.popup-menu { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px 0; min-width: 130px; display: none; z-index: 200; }
+.popup-menu.show { display: block; animation: popUp 0.2s ease-out; }
+@keyframes popUp { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+.popup-menu::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #fff; }
+.popup-item { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; color: #333; white-space: nowrap; cursor: pointer; transition: background 0.15s; }
+.popup-item:active { background: #f5f5f5; }
+.popup-item .popup-icon { font-size: 18px; }
+.popup-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 150; display: none; }
+.popup-overlay.show { display: block; }
 
 /* 内容区 */
 .content { position: fixed; top: 0; left: 0; right: 0; bottom: 0; padding-top: 72px; padding-bottom: 60px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -39,6 +50,44 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 /* 科普区 */
 .science-box { background: #fdf8f0; border-left: 4px solid #ff9800; border-radius: 8px; padding: 12px; margin: 10px 0; font-size: 14px; }
 .science-box strong { color: #e65100; }
+
+/* 大脑图示卡 */
+.brain-card { background: linear-gradient(135deg, #e8eaf6, #c5cae9); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid #9fa8da; }
+.brain-card .card-title { color: #283593; }
+.brain-item { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.7); border-radius: 8px; }
+.brain-item .brain-icon { font-size: 24px; min-width: 30px; text-align: center; }
+.brain-item .brain-text { flex: 1; font-size: 13px; line-height: 1.6; }
+.brain-item .brain-text strong { color: #1a237e; }
+
+/* 对比卡 */
+.compare-card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; }
+.compare-row { display: flex; gap: 8px; margin: 6px 0; }
+.compare-col { flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; line-height: 1.6; }
+.compare-col.adult { background: #e8f5e9; color: #2e7d32; }
+.compare-col.child { background: #fff3e0; color: #e65100; }
+.compare-col .compare-label { font-weight: 600; font-size: 12px; margin-bottom: 4px; opacity: 0.8; }
+
+/* 特征详情卡 */
+.trait-detail { background: #fff; border-radius: 12px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.trait-detail-header { padding: 12px 16px; color: #fff; display: flex; align-items: center; gap: 8px; }
+.trait-detail-body { padding: 12px 16px; font-size: 13px; line-height: 1.7; }
+.trait-detail-body .detail-row { display: flex; gap: 6px; margin: 4px 0; }
+.trait-detail-body .detail-label { font-weight: 600; min-width: 48px; color: #555; }
+
+/* 方法步骤卡 */
+.step-card { background: #fff; border-radius: 12px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.step-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+.step-title { font-size: 15px; font-weight: 600; }
+.step-body { padding: 0 16px 14px; }
+.step-example { background: #f5f5f5; border-radius: 8px; padding: 10px 12px; margin: 6px 0; font-size: 13px; }
+.step-example .eg-label { color: #1976d2; font-weight: 600; font-size: 12px; }
+.step-example .eg-wrong { color: #c62828; }
+.step-example .eg-right { color: #2e7d32; }
+
+/* quote 引用 */
+.quote-box { background: linear-gradient(135deg, #fce4ec, #f8bbd0); border-radius: 12px; padding: 14px; margin-bottom: 12px; font-style: italic; font-size: 14px; color: #880e4f; text-align: center; line-height: 1.8; }
+.quote-box .quote-author { font-style: normal; font-size: 12px; color: #ad1457; margin-top: 6px; display: block; }
 
 /* 场景卡 */
 .scene-card { background: #fff; border-radius: 12px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
@@ -72,13 +121,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 .taboo-card { background: #fff; border: 1px solid #ef9a9a; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
 .taboo-item { display: flex; gap: 8px; margin: 8px 0; font-size: 14px; color: #c62828; }
 
-/* 推荐阅读 */
-.book-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
-.book-item:last-child { border-bottom: none; }
-.book-title { font-weight: 600; font-size: 14px; color: #333; }
-.book-author { font-size: 12px; color: #999; }
-.book-desc { font-size: 12px; color: #666; margin-top: 2px; }
-
 /* 页面指示器 */
 .page-indicator { text-align: center; padding: 16px; color: #999; font-size: 12px; }
 </style>
@@ -87,29 +129,69 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
 
 <!-- 顶部 -->
 <div class="header">
-  <h1>🥔 小土豆2岁生活指南</h1>
+  <h1>🥔 小土豆2岁行为指南(尝鲜版)</h1>
   <div class="subtitle">基于儿童发展心理学 · 1岁半~2岁半</div>
 </div>
 
 <!-- 内容区 -->
 <div class="content">
 
-<!-- ========== 第1页：理解他 ========== -->
-<div class="page active" id="page-understand">
+<!-- ========== 第1页：知识库（理解他 + 方法论 合并） ========== -->
+<div class="page active" id="page-knowledge">
+
+  <div class="quote-box" id="sec-stage">
+    "每一个让你抓狂的行为背后，都是一个正在努力长大的小灵魂。"
+    <span class="quote-author">— Daniel J. Siegel《全脑教养法》</span>
+  </div>
+
   <div class="card">
     <div class="card-title"><span class="icon">🧠</span> 这个阶段到底怎么了</div>
     <div class="science-box">
       <p>1岁半到2岁半是<strong>「自主性 vs 羞耻/怀疑」</strong>的关键阶段（Erikson, 1950）。孩子意识到「我」是一个独立的人，拼命想要证明自己能做主。</p>
-      <p style="margin-top:8px;">这不是叛逆，是<strong>自我意识的正常爆发</strong>。</p>
+      <p style="margin-top:8px;">这不是叛逆，是<strong>自我意识的正常爆发</strong>。就像蝴蝶破茧，挣扎是成长的必经之路。</p>
+    </div>
+    <div class="tip-box" style="margin-top:10px;">💡 <strong>关键认知</strong>：如果这个阶段被过度限制或羞辱，孩子会形成「怀疑自己」的底色，影响一生的自信心。给予适度自主权，才能培养出内在的力量感。</div>
+  </div>
+
+  <div class="brain-card" id="sec-brain">
+    <div class="card-title"><span class="icon">🧬</span> 他的大脑里发生了什么</div>
+    <div class="brain-item">
+      <span class="brain-icon">🔥</span>
+      <div class="brain-text"><strong>杏仁核（情绪中心）</strong>——已经很活跃，负责恐惧、愤怒、兴奋等原始情绪，反应极快，毫秒级触发</div>
+    </div>
+    <div class="brain-item">
+      <span class="brain-icon">🚧</span>
+      <div class="brain-text"><strong>前额叶皮层（理性刹车）</strong>——几乎未发育，要到25岁才完全成熟。1-2岁时这块区域就像一条还没铺好的路，信号过不去</div>
+    </div>
+    <div class="brain-item">
+      <span class="brain-icon">🗣️</span>
+      <div class="brain-text"><strong>布洛卡区（语言中心）</strong>——正在爆发式发育中，但远跟不上情绪的速度。能感受100分的情绪，只能表达10分 → 只能用哭闹/肢体表达</div>
+    </div>
+    <div class="brain-item">
+      <span class="brain-icon">📡</span>
+      <div class="brain-text"><strong>镜像神经元</strong>——高度活跃，你的情绪会被他「镜像复制」。你焦虑→他更炸；你平静→他更快平息</div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="icon">❓</span> 为什么讲道理没用</div>
-    <p style="font-size:14px;">前额叶皮层（负责情绪调节和理性思考）要到25岁才完全成熟，1-2岁时几乎不工作。情绪上来时大脑处于「战斗-逃跑」模式，<strong>完全听不进道理</strong>。</p>
+  <div class="card" id="sec-reason">
+    <div class="card-title"><span class="icon">❓</span> 为什么讲道理完全没用</div>
+    <div class="compare-row">
+      <div class="compare-col adult">
+        <div class="compare-label">🧑 成人大脑</div>
+        情绪来了 → 前额叶介入 → "冷静，想想怎么办" → 理性应对
+      </div>
+      <div class="compare-col child">
+        <div class="compare-label">👶 1岁半大脑</div>
+        情绪来了 → 前额叶不在线 → 直接被杏仁核接管 → 战斗或逃跑（哭/打/跑）
+      </div>
+    </div>
+    <div class="science-box" style="margin-top:8px;">
+      <p>情绪风暴时，他的大脑<strong>物理上无法处理逻辑</strong>。道理相当于：你对一个正在溺水的人说"游泳很简单，你摆动手臂就行了"。</p>
+      <p style="margin-top:6px;"><strong>正确做法：</strong>先救人（安抚情绪），等上岸了（平静了）再教游泳（讲道理）。</p>
+    </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="sec-traits">
     <div class="card-title"><span class="icon">🥔</span> 小土豆的9大特征（全部正常！）</div>
     <div class="trait-list">
       <span class="trait-tag">❶ 说不要 → 练自主权</span>
@@ -127,67 +209,217 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="icon">📖</span> 为什么不会分享</div>
-    <p style="font-size:14px;"><strong>心智理论</strong>（Theory of Mind）要到3-4岁才形成。1岁9个月的孩子无法理解「别人也想要」，强迫分享只会让他更恐惧失去。</p>
+  <div class="trait-detail" id="sec-deep">
+    <div class="trait-detail-header" style="background: linear-gradient(135deg, #ef6c00, #ff9800);">
+      <span style="font-size:20px;">📖</span> <strong>为什么不会分享</strong>
+    </div>
+    <div class="trait-detail-body">
+      <p><strong>心智理论</strong>（Theory of Mind）要到3-4岁才形成。此刻他的世界里只有「我」，没有「你也想要」这个概念。</p>
+      <div class="detail-row" style="margin-top:8px;">
+        <span class="detail-label" style="color:#c62828;">❌ 错误</span>
+        <span>"你要学会分享！不能这么自私！"</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label" style="color:#2e7d32;">✅ 正确</span>
+        <span>"这是你的，没人会抢。" → 先确立物权 → 安全感 → 未来自然愿意分享</span>
+      </div>
+      <div class="tip-box" style="margin-top:8px;">💡 研究表明：物权意识被充分尊重的孩子，3岁后反而更愿意主动分享。强迫分享的孩子则更焦虑、更抗拒。</div>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="icon">🔒</span> 为什么认死理</div>
-    <p style="font-size:14px;"><strong>秩序敏感期</strong>（Montessori）让孩子依赖固定的环境和流程来获得安全感。可预测的秩序 = 安全。被打乱 = 世界崩塌。</p>
+  <div class="trait-detail">
+    <div class="trait-detail-header" style="background: linear-gradient(135deg, #5c6bc0, #7986cb);">
+      <span style="font-size:20px;">🔒</span> <strong>为什么认死理</strong>
+    </div>
+    <div class="trait-detail-body">
+      <p><strong>秩序敏感期</strong>（Montessori）：孩子通过固定的环境和流程来建构安全感。</p>
+      <div class="compare-row" style="margin-top:8px;">
+        <div class="compare-col adult">
+          <div class="compare-label">对大人来说</div>
+          换一条路走 = 无所谓
+        </div>
+        <div class="compare-col child">
+          <div class="compare-label">对他来说</div>
+          换一条路走 = 世界崩塌了！
+        </div>
+      </div>
+      <p style="margin-top:8px;">可预测的秩序 = 安全。被打乱 = 失控 = 恐惧。</p>
+      <div class="tip-box" style="margin-top:8px;">💡 秩序敏感期通常在2.5-3岁减弱。此阶段能满足尽量满足，成本最低、收益最高。</div>
+    </div>
   </div>
 
-  <div class="page-indicator">— 第 1/5 页 · 理解他 —</div>
-</div>
-
-<!-- ========== 第2页：核心方法 ========== -->
-<div class="page" id="page-method">
-  <div class="card">
-    <div class="card-title"><span class="icon">⚡</span> 四个核心原则</div>
+  <div class="trait-detail">
+    <div class="trait-detail-header" style="background: linear-gradient(135deg, #00897b, #4db6ac);">
+      <span style="font-size:20px;">💪</span> <strong>为什么事事要自己来</strong>
+    </div>
+    <div class="trait-detail-body">
+      <p>Erikson「自主性 vs 羞耻怀疑」阶段的核心驱动力。孩子通过<strong>「我自己做到了！」</strong>的体验来建立自信和胜任感。</p>
+      <div class="detail-row" style="margin-top:8px;">
+        <span class="detail-label" style="color:#c62828;">❌ 后果</span>
+        <span>总被代劳 → "我不行" → 退缩型人格</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label" style="color:#2e7d32;">✅ 策略</span>
+        <span>给他能做的部分，你做难的部分。"你来按电梯！""你帮爸爸拿勺子！"</span>
+      </div>
+    </div>
   </div>
 
-  <div class="principle-card">
-    <p><span class="num">1</span><strong>共情先行</strong></p>
-    <p style="font-size:13px; margin-top:4px; color:#666;">先给情绪命名（"你很生气"），再谈行为。情绪被接纳后对抗减半。<br><em>— Gottman 情绪教练法</em></p>
-  </div>
-  <div class="principle-card">
-    <p><span class="num">2</span><strong>有限选择</strong></p>
-    <p style="font-size:13px; margin-top:4px; color:#666;">给两个都可以的选项，不给"要不要"的问题。让他有"我做主"的感觉。<br><em>— Adler/Dreikurs 正向教养</em></p>
-  </div>
-  <div class="principle-card">
-    <p><span class="num">3</span><strong>温柔而坚定</strong></p>
-    <p style="font-size:13px; margin-top:4px; color:#666;">语气软、态度硬。共情情绪，但不合理要求不妥协，哭闹也不改规矩。<br><em>— Baumrind 权威型教养</em></p>
-  </div>
-  <div class="principle-card">
-    <p><span class="num">4</span><strong>游戏是第一语言</strong></p>
-    <p style="font-size:13px; margin-top:4px; color:#666;">1岁多不懂道理，但天生懂游戏。把指令变成游戏，配合率飙升。<br><em>— Harvey Karp「最快乐的学步儿」</em></p>
+  <div class="trait-detail">
+    <div class="trait-detail-header" style="background: linear-gradient(135deg, #c62828, #e53935);">
+      <span style="font-size:20px;">⚡</span> <strong>为什么一点就炸</strong>
+    </div>
+    <div class="trait-detail-body">
+      <p>不是脾气差，是<strong>情绪调节系统还没装好</strong>。打个比方：他的情绪就像一辆油门踩到底的赛车，但<strong>刹车还没装</strong>（前额叶）。</p>
+      <p style="margin-top:6px;">每次崩溃后你帮他平复情绪的过程，实际上是在帮他的大脑<strong>铺设刹车的神经回路</strong>。你就是他的外部前额叶。</p>
+      <div class="tip-box" style="margin-top:8px;">💡 研究显示：被反复安抚的孩子，情绪调节神经回路发育得更快更好。你的耐心 = 他大脑的建筑材料。</div>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="icon">🎯</span> 安抚四步法（崩溃时通用）</div>
-    <div class="action-item"><span class="dot-do">①</span><span class="text">蹲下 + 平视 — 降低威胁感</span></div>
-    <div class="action-item"><span class="dot-do">②</span><span class="text">命名情绪 — "你很生气/很难过"</span></div>
-    <div class="action-item"><span class="dot-do">③</span><span class="text">陪伴等待 — "爸爸在这里陪你"</span></div>
-    <div class="action-item"><span class="dot-do">④</span><span class="text">情绪落地后再引导下一步</span></div>
+  <!-- ---- 分隔线：方法论 ---- -->
+  <div style="text-align:center;margin:20px 0 14px;padding:8px;font-size:14px;font-weight:600;color:#fff;border-radius:20px;background:linear-gradient(135deg,#1565c0,#42a5f5);">🛡️ 核心方法论</div>
+
+  <div class="quote-box" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #0d47a1;">
+    "孩子最不可爱的时候，恰恰是他最需要爱的时候。"
+    <span class="quote-author" style="color:#1565c0;">— John Gottman《培养高情商的孩子》</span>
   </div>
 
-  <div class="taboo-card">
+  <div class="card" id="sec-principles">
+    <div class="card-title"><span class="icon">⚡</span> 四大核心原则</div>
+    <p style="font-size:13px; color:#888; margin-bottom:12px;">记住这4条，应对90%的场景</p>
+
+    <!-- 原则1 -->
+    <div style="border:1px solid #ffcdd2; border-radius:10px; overflow:hidden; margin-bottom:10px;">
+      <div style="background:linear-gradient(135deg,#e53935,#ef5350); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px;">
+        <span style="background:rgba(255,255,255,0.25); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex-shrink:0;">1</span>
+        <span style="font-weight:600; font-size:14px;">共情先行 — 先接情绪，再谈行为</span>
+      </div>
+      <div style="padding:10px 14px; font-size:13px;">
+        <p style="color:#666; margin-bottom:8px;">情绪被看见 = 对抗减半。先让他知道「你懂他」，他的防御才会放下。</p>
+        <div class="step-example">
+          <div class="eg-label">💬 示例</div>
+          <p class="eg-wrong">❌ "别哭了！有什么好哭的！"</p>
+          <p class="eg-right">✅ "你很生气对不对？拿不到那个东西，好难过。"</p>
+        </div>
+        <div class="science-box" style="margin-top:6px;">
+          <strong>常用句式：</strong> "你很__，因为__。" · "哭一会儿没关系，爸爸陪着你。"<br>
+          <strong>原理：</strong>情绪被命名后，杏仁核活动<strong>下降30-50%</strong>（Gottman研究）
+        </div>
+      </div>
+    </div>
+
+    <!-- 原则2 -->
+    <div style="border:1px solid #ffe0b2; border-radius:10px; overflow:hidden; margin-bottom:10px;">
+      <div style="background:linear-gradient(135deg,#f57c00,#ff9800); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px;">
+        <span style="background:rgba(255,255,255,0.25); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex-shrink:0;">2</span>
+        <span style="font-weight:600; font-size:14px;">有限选择 — 给掌控感，不给"要不要"</span>
+      </div>
+      <div style="padding:10px 14px; font-size:13px;">
+        <p style="color:#666; margin-bottom:8px;">孩子最大需求是「我说了算」。给两个都OK的选项，让他做主。</p>
+        <div class="step-example">
+          <div class="eg-label">💬 示例</div>
+          <p class="eg-wrong">❌ "要穿衣服吗？" → 必然得到"不要！"</p>
+          <p class="eg-right">✅ "穿红色还是蓝色？" → 他选了 = 他配合了</p>
+        </div>
+        <div class="tip-box" style="margin-top:6px;">💡 只给2个选项；两个都是你能接受的；用手指实物让他指</div>
+      </div>
+    </div>
+
+    <!-- 原则3 -->
+    <div style="border:1px solid #bbdefb; border-radius:10px; overflow:hidden; margin-bottom:10px;">
+      <div style="background:linear-gradient(135deg,#1565c0,#42a5f5); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px;">
+        <span style="background:rgba(255,255,255,0.25); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex-shrink:0;">3</span>
+        <span style="font-weight:600; font-size:14px;">温柔而坚定 — 语气软，底线硬</span>
+      </div>
+      <div style="padding:10px 14px; font-size:13px;">
+        <p style="color:#666; margin-bottom:8px;">共情≠妥协。接纳情绪，但不合理要求不因哭闹改变。</p>
+        <div class="step-example">
+          <div class="eg-label">💬 示例</div>
+          <p class="eg-right">✅ "爸爸知道你想玩，但到时间了。我们回家。"（语气温柔，脚步在走）</p>
+        </div>
+        <div class="warn-box" style="margin-top:6px;">⚠️ 妥协一次=他学会"哭能赢"。<strong>消退爆发</strong>：执行规则后行为先变差再好转，正常！坚持住！</div>
+      </div>
+    </div>
+
+    <!-- 原则4 -->
+    <div style="border:1px solid #c8e6c9; border-radius:10px; overflow:hidden;">
+      <div style="background:linear-gradient(135deg,#2e7d32,#66bb6a); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px;">
+        <span style="background:rgba(255,255,255,0.25); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex-shrink:0;">4</span>
+        <span style="font-weight:600; font-size:14px;">游戏化 — 把指令变成好玩的事</span>
+      </div>
+      <div style="padding:10px 14px; font-size:13px;">
+        <p style="color:#666; margin-bottom:8px;">1岁多不懂道理，但天生懂游戏。"命令"对抗，"邀请"合作。</p>
+        <div class="step-example">
+          <div class="eg-label">💬 示例</div>
+          <p class="eg-wrong">❌ "快来穿鞋！"</p>
+          <p class="eg-right">✅ "小火车要出发了！呜呜呜～快把轮子装上！"</p>
+        </div>
+        <div class="science-box" style="margin-top:6px;">
+          <strong>万能模板：</strong> 角色扮演("小恐龙要吃饭啦") · 比赛("看谁先穿好") · 拟人("牙刷要进去找虫虫") · 任务("帮爸爸拿一下")
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="sec-calm">
+    <div class="card-title"><span class="icon">🎯</span> 情绪安抚四步法（崩溃时通用）</div>
+    <div class="brain-item" style="background:#fff3e0;">
+      <span class="brain-icon">①</span>
+      <div class="brain-text"><strong>蹲下 + 平视</strong> — 你站着 = 巨人威胁，蹲下 = "我们是一伙的"</div>
+    </div>
+    <div class="brain-item" style="background:#e3f2fd;">
+      <span class="brain-icon">②</span>
+      <div class="brain-text"><strong>命名情绪</strong> — "你很生气/很难过/很害怕"。说出来 = 杏仁核降温</div>
+    </div>
+    <div class="brain-item" style="background:#f3e5f5;">
+      <span class="brain-icon">③</span>
+      <div class="brain-text"><strong>陪伴等待</strong> — "爸爸在这里陪你"。不催促不说教，安静地在旁边</div>
+    </div>
+    <div class="brain-item" style="background:#e8f5e9;">
+      <span class="brain-icon">④</span>
+      <div class="brain-text"><strong>情绪落地后引导</strong> — 等他能看你眼睛了、身体松了，再简短说下一步</div>
+    </div>
+    <div class="tip-box" style="margin-top:8px;">💡 整个过程通常需要2-8分钟。感觉很长，但每一次你都在帮他的大脑"安装刹车"。</div>
+  </div>
+
+  <div class="taboo-card" id="sec-taboo">
     <div class="card-title" style="color:#c62828;"><span class="icon">🚫</span> 五个绝对不做</div>
-    <div class="taboo-item"><span>❌</span><span>不吼不骂不吓唬（"大灰狼来了"会造成真实恐惧）</span></div>
-    <div class="taboo-item"><span>❌</span><span>不当众训斥（保护尊严）</span></div>
-    <div class="taboo-item"><span>❌</span><span>不哭闹就妥协（妥协一次=教他哭闹有用）</span></div>
-    <div class="taboo-item"><span>❌</span><span>不强迫分享（1岁9个月没有分享的心智基础）</span></div>
-    <div class="taboo-item"><span>❌</span><span>不说"妈妈走了不管你了"（激活分离焦虑）</span></div>
+    <div class="taboo-item"><span>❌</span><span><strong>不吼不骂不吓唬</strong> — "大灰狼来了"会造成真实恐惧，他分不清真假</span></div>
+    <div class="taboo-item"><span>❌</span><span><strong>不当众训斥</strong> — 1岁多已经有羞耻感了，保护尊严 = 保护安全感</span></div>
+    <div class="taboo-item"><span>❌</span><span><strong>不哭闹就妥协</strong> — 妥协一次 = 教他"哭闹是有用的谈判工具"</span></div>
+    <div class="taboo-item"><span>❌</span><span><strong>不强迫分享</strong> — 1岁9个月没有分享的心智基础，强迫只会制造恐惧</span></div>
+    <div class="taboo-item"><span>❌</span><span><strong>不说"不管你了/走了"</strong> — 直接激活分离焦虑，破坏安全依附</span></div>
   </div>
 
-  <div class="page-indicator">— 第 2/5 页 · 核心方法 —</div>
+  <div class="card" id="sec-flow">
+    <div class="card-title"><span class="icon">🔄</span> 万能应对流程</div>
+    <p style="font-size:13px; color:#666; margin-bottom:8px;">遇到任何难搞场景，按这个顺序来：</p>
+    <div class="brain-item" style="background:#fff8e1;">
+      <span class="brain-icon">1️⃣</span>
+      <div class="brain-text"><strong>共情</strong> → "你想__，不能__，很__对不对？"</div>
+    </div>
+    <div class="brain-item" style="background:#fff8e1;">
+      <span class="brain-icon">2️⃣</span>
+      <div class="brain-text"><strong>选择</strong> → "A还是B？你来选！"</div>
+    </div>
+    <div class="brain-item" style="background:#fff8e1;">
+      <span class="brain-icon">3️⃣</span>
+      <div class="brain-text"><strong>游戏</strong> → 把事情变好玩，角色扮演/比赛/拟人</div>
+    </div>
+    <div class="brain-item" style="background:#fff8e1;">
+      <span class="brain-icon">4️⃣</span>
+      <div class="brain-text"><strong>坚定</strong> → 以上都不行？温柔执行，平静等他情绪过去</div>
+    </div>
+  </div>
+
+  <div class="page-indicator">— 1/3 · 知识库 —</div>
 </div>
 
-<!-- ========== 第3页：日常场景（上） ========== -->
-<div class="page" id="page-daily1">
+<!-- ========== 第2页：日常生活 ========== -->
+<div class="page" id="page-daily">
 
   <!-- 起床 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-qichuang">
     <div class="scene-header">
       <h3>☀️ 起床</h3>
       <div class="tags"><span class="tag">7:00-8:00</span><span class="tag">情绪来得快</span><span class="tag">认死理</span></div>
@@ -207,7 +439,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 洗手刷牙 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-xishou">
     <div class="scene-header">
       <h3>🧼 洗手 · 洗脸 · 刷牙</h3>
       <div class="tags"><span class="tag">起床后/饭前后</span><span class="tag">事事自己来</span><span class="tag">说不要</span></div>
@@ -227,7 +459,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 吃饭 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-chifan">
     <div class="scene-header">
       <h3>🍚 吃饭</h3>
       <div class="tags"><span class="tag">三餐</span><span class="tag">说不要</span><span class="tag">自己来</span><span class="tag">一点就炸</span></div>
@@ -249,7 +481,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 喝水 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-heshui">
     <div class="scene-header" style="background: linear-gradient(135deg, #43a047, #66bb6a);">
       <h3>🥤 喝水</h3>
       <div class="tags"><span class="tag">全天</span><span class="tag">说不要</span><span class="tag">自己来</span></div>
@@ -266,7 +498,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 上马桶 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-matong">
     <div class="scene-header" style="background: linear-gradient(135deg, #43a047, #66bb6a);">
       <h3>🚽 上马桶 / 换尿布</h3>
       <div class="tags"><span class="tag">全天</span><span class="tag">说不要</span><span class="tag">认死理</span></div>
@@ -285,14 +517,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     </div>
   </div>
 
-  <div class="page-indicator">— 第 3/5 页 · 日常场景（上）—</div>
-</div>
-
-<!-- ========== 第4页：日常场景（下） ========== -->
-<div class="page" id="page-daily2">
-
   <!-- 出门 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-chumen">
     <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
       <h3>👟 穿鞋出门</h3>
       <div class="tags"><span class="tag">出门前</span><span class="tag">自己来</span><span class="tag">认死理</span></div>
@@ -312,7 +538,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 户外 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-huwai">
     <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
       <h3>🌳 户外活动</h3>
       <div class="tags"><span class="tag">户外</span><span class="tag">对着干</span><span class="tag">占有欲</span></div>
@@ -331,7 +557,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 回家 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-huijia">
     <div class="scene-header" style="background: linear-gradient(135deg, #f57c00, #ff9800);">
       <h3>🏠 不肯回家</h3>
       <div class="tags"><span class="tag">回家时</span><span class="tag">说不要</span><span class="tag">一点就炸</span></div>
@@ -353,7 +579,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 洗澡 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-xizao">
     <div class="scene-header" style="background: linear-gradient(135deg, #5c6bc0, #7986cb);">
       <h3>🛁 洗澡</h3>
       <div class="tags"><span class="tag">19:00-20:00</span><span class="tag">说不要</span><span class="tag">自己来</span></div>
@@ -371,7 +597,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 睡觉 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-shuijiao">
     <div class="scene-header" style="background: linear-gradient(135deg, #5c6bc0, #7986cb);">
       <h3>🌙 睡觉</h3>
       <div class="tags"><span class="tag">20:30-21:30</span><span class="tag">说不要</span><span class="tag">执念强</span></div>
@@ -391,14 +617,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     </div>
   </div>
 
-  <div class="page-indicator">— 第 4/5 页 · 日常场景（下）—</div>
-</div>
-
-<!-- ========== 第5页：突发场景 ========== -->
-<div class="page" id="page-emergency">
+  <!-- 突发分隔 -->
+  <div style="text-align:center;margin:20px 0 14px;padding:8px;font-size:14px;font-weight:600;color:#fff;border-radius:20px;background:linear-gradient(135deg,#e53935,#9c27b0);">🆘 突发场景</div>
 
   <!-- 崩溃 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-bengkui">
     <div class="scene-header" style="background: linear-gradient(135deg, #e53935, #ef5350);">
       <h3>😭 情绪崩溃 / 大哭打滚</h3>
       <div class="tags"><span class="tag">随时</span><span class="tag">前额叶未发育</span></div>
@@ -419,7 +642,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 打人 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-daren">
     <div class="scene-header" style="background: linear-gradient(135deg, #e53935, #ef5350);">
       <h3>👊 打人 · 咬人 · 抓人</h3>
       <div class="tags"><span class="tag">随时</span><span class="tag">语言跟不上情绪</span></div>
@@ -439,7 +662,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 占有欲 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-zhanyou">
     <div class="scene-header" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0);">
       <h3>🧸 "我的！" / "妈妈只能抱我！"</h3>
       <div class="tags"><span class="tag">随时</span><span class="tag">物权意识萌芽</span></div>
@@ -458,7 +681,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
   </div>
 
   <!-- 秩序 -->
-  <div class="scene-card">
+  <div class="scene-card" id="scene-zhixu">
     <div class="scene-header" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0);">
       <h3>🔒 认死理 / 秩序执念</h3>
       <div class="tags"><span class="tag">随时</span><span class="tag">秩序敏感期</span></div>
@@ -476,72 +699,166 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft
     </div>
   </div>
 
-  <div class="page-indicator">— 第 5/5 页 · 突发场景 —</div>
+  <div class="page-indicator">— 2/2 · 日常生活 —</div>
 </div>
 
 </div><!-- end content -->
 
-<!-- 底部Tab栏 -->
+<!-- 弹出菜单遮罩 -->
+<div class="popup-overlay" id="popupOverlay" onclick="closeAllPopups()"></div>
+
+<!-- 底部Tab栏（3个Tab） -->
 <div class="tab-bar">
-  <div class="tab-item active" onclick="switchPage('understand')">
-    <span class="tab-icon">🧠</span>
-    <span class="tab-label">理解他</span>
+  <div class="tab-item active" id="knowledgeTab" onclick="togglePopup('knowledgePopup', event)">
+    <span class="tab-icon">📚</span>
+    <span class="tab-label">知识库</span>
+    <div class="popup-menu" id="knowledgePopup">
+      <div class="popup-item" onclick="goSection('sec-stage',event)"><span class="popup-icon">🧠</span> 阶段特征</div>
+      <div class="popup-item" onclick="goSection('sec-brain',event)"><span class="popup-icon">🧬</span> 大脑科学</div>
+      <div class="popup-item" onclick="goSection('sec-reason',event)"><span class="popup-icon">❓</span> 道理为何没用</div>
+      <div class="popup-item" onclick="goSection('sec-traits',event)"><span class="popup-icon">🥔</span> 9大特征</div>
+      <div class="popup-item" onclick="goSection('sec-deep',event)"><span class="popup-icon">🔍</span> 深度解析</div>
+      <div class="popup-item" style="border-top:1px solid #eee" onclick="goSection('sec-principles',event)"><span class="popup-icon">⚡</span> 四大核心原则</div>
+      <div class="popup-item" onclick="goSection('sec-calm',event)"><span class="popup-icon">🎯</span> 安抚四步法</div>
+      <div class="popup-item" onclick="goSection('sec-taboo',event)"><span class="popup-icon">🚫</span> 五个不做</div>
+      <div class="popup-item" onclick="goSection('sec-flow',event)"><span class="popup-icon">🔄</span> 万能流程</div>
+    </div>
   </div>
-  <div class="tab-item" onclick="switchPage('method')">
-    <span class="tab-icon">🛡️</span>
-    <span class="tab-label">方法论</span>
+  <div class="tab-item" id="dailyTab" onclick="togglePopup('dailyPopup', event)">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">日常生活</span>
+    <div class="popup-menu" id="dailyPopup">
+      <div class="popup-item" onclick="goScene('qichuang',event)"><span class="popup-icon">☀️</span> 起床</div>
+      <div class="popup-item" onclick="goScene('xishou',event)"><span class="popup-icon">🧼</span> 洗手刷牙</div>
+      <div class="popup-item" onclick="goScene('chifan',event)"><span class="popup-icon">🍚</span> 吃饭</div>
+      <div class="popup-item" onclick="goScene('heshui',event)"><span class="popup-icon">🥤</span> 喝水</div>
+      <div class="popup-item" onclick="goScene('matong',event)"><span class="popup-icon">🚽</span> 上马桶</div>
+      <div class="popup-item" onclick="goScene('chumen',event)"><span class="popup-icon">👟</span> 穿鞋出门</div>
+      <div class="popup-item" onclick="goScene('huwai',event)"><span class="popup-icon">🌳</span> 户外活动</div>
+      <div class="popup-item" onclick="goScene('huijia',event)"><span class="popup-icon">🏠</span> 不肯回家</div>
+      <div class="popup-item" onclick="goScene('xizao',event)"><span class="popup-icon">🛁</span> 洗澡</div>
+      <div class="popup-item" onclick="goScene('shuijiao',event)"><span class="popup-icon">🌙</span> 睡觉</div>
+      <div class="popup-item" style="border-top:1px solid #eee; color:#e53935" onclick="goScene('bengkui',event)"><span class="popup-icon">😭</span> 情绪崩溃</div>
+      <div class="popup-item" style="color:#e53935" onclick="goScene('daren',event)"><span class="popup-icon">👊</span> 打人咬人</div>
+      <div class="popup-item" style="color:#7b1fa2" onclick="goScene('zhanyou',event)"><span class="popup-icon">🧸</span> 占有欲强</div>
+      <div class="popup-item" style="color:#7b1fa2" onclick="goScene('zhixu',event)"><span class="popup-icon">🔒</span> 认死理</div>
+    </div>
   </div>
-  <div class="tab-item" onclick="switchPage('daily1')">
-    <span class="tab-icon">☀️</span>
-    <span class="tab-label">日常上</span>
+  <div class="tab-item" onclick="showAd()">
+    <span class="tab-icon">📢</span>
+    <span class="tab-label">广告位招商</span>
   </div>
-  <div class="tab-item" onclick="switchPage('daily2')">
-    <span class="tab-icon">🌙</span>
-    <span class="tab-label">日常下</span>
-  </div>
-  <div class="tab-item" onclick="switchPage('emergency')">
-    <span class="tab-icon">🆘</span>
-    <span class="tab-label">突发</span>
+</div>
+
+<!-- 广告位弹窗 -->
+<div id="adModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:500; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:16px; padding:28px 24px; margin:20px; text-align:center; box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+    <div style="font-size:40px; margin-bottom:12px;">📢</div>
+    <div style="font-size:17px; font-weight:700; color:#333; margin-bottom:8px;">广告位招商中</div>
+    <div style="font-size:14px; color:#666; line-height:1.8; margin-bottom:20px;">这里可以放育儿好物推荐<br>或小土豆专属定制内容～<br><br>有意向请联系<strong style="color:#ff6b35;">大土豆</strong>洽谈合作 🥔</div>
+    <button onclick="document.getElementById('adModal').style.display='none'" style="background:linear-gradient(135deg,#ff9a56,#ff6b35); color:#fff; border:none; border-radius:20px; padding:10px 28px; font-size:15px; font-weight:600; cursor:pointer;">知道了</button>
   </div>
 </div>
 
 <script>
-function switchPage(pageId) {
-  // 切换页面
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+var allPopupIds = ['knowledgePopup', 'dailyPopup'];
+
+function closeAllPopups() {
+  allPopupIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('show');
+  });
+  document.getElementById('popupOverlay').classList.remove('show');
+}
+
+function togglePopup(popupId, e) {
+  e.stopPropagation();
+  var popup = document.getElementById(popupId);
+  var overlay = document.getElementById('popupOverlay');
+  var isOpen = popup.classList.contains('show');
+  closeAllPopups();
+  if (!isOpen) {
+    popup.classList.add('show');
+    overlay.classList.add('show');
+  }
+}
+
+function switchPage(pageId, tabEl) {
+  closeAllPopups();
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
   document.getElementById('page-' + pageId).classList.add('active');
-  // 切换Tab高亮
-  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-  // 滚到顶部
+  document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
+  if (tabEl) tabEl.classList.add('active');
   document.querySelector('.content').scrollTop = 0;
 }
 
-// 支持左右滑动切换
-let touchStartX = 0;
-let touchEndX = 0;
-const pages = ['understand', 'method', 'daily1', 'daily2', 'emergency'];
+function goSection(sectionId, e) {
+  e.stopPropagation();
+  closeAllPopups();
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('page-knowledge').classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('knowledgeTab').classList.add('active');
+  var target = document.getElementById(sectionId);
+  if (target) {
+    var content = document.querySelector('.content');
+    content.scrollTop = 0;
+    setTimeout(function() {
+      var contentRect = content.getBoundingClientRect();
+      var targetRect = target.getBoundingClientRect();
+      var scrollOffset = targetRect.top - contentRect.top + content.scrollTop - 10;
+      content.scrollTo({ top: Math.max(0, scrollOffset), behavior: 'smooth' });
+    }, 150);
+  }
+}
 
-document.querySelector('.content').addEventListener('touchstart', e => {
+function goScene(sceneId, e) {
+  e.stopPropagation();
+  closeAllPopups();
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('page-daily').classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('dailyTab').classList.add('active');
+  var target = document.getElementById('scene-' + sceneId);
+  if (target) {
+    var content = document.querySelector('.content');
+    content.scrollTop = 0;
+    setTimeout(function() {
+      var contentRect = content.getBoundingClientRect();
+      var targetRect = target.getBoundingClientRect();
+      var scrollOffset = targetRect.top - contentRect.top + content.scrollTop - 10;
+      content.scrollTo({ top: Math.max(0, scrollOffset), behavior: 'smooth' });
+    }, 150);
+  }
+}
+
+function showAd() {
+  closeAllPopups();
+  document.getElementById('adModal').style.display = 'flex';
+}
+
+// 滑动切换（2页）
+var touchStartX = 0;
+var pages = ['knowledge', 'daily'];
+
+document.querySelector('.content').addEventListener('touchstart', function(e) {
   touchStartX = e.changedTouches[0].screenX;
 }, {passive: true});
 
-document.querySelector('.content').addEventListener('touchend', e => {
-  touchEndX = e.changedTouches[0].screenX;
-  const diff = touchStartX - touchEndX;
-  if (Math.abs(diff) < 80) return; // 滑动距离太短忽略
-
-  const currentIdx = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
-  let newIdx = currentIdx;
-  if (diff > 0 && currentIdx < pages.length - 1) newIdx = currentIdx + 1; // 左滑→下一页
-  if (diff < 0 && currentIdx > 0) newIdx = currentIdx - 1; // 右滑→上一页
-
+document.querySelector('.content').addEventListener('touchend', function(e) {
+  var diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) < 80) return;
+  var currentIdx = pages.findIndex(function(p) { return document.getElementById('page-' + p).classList.contains('active'); });
+  var newIdx = currentIdx;
+  if (diff > 0 && currentIdx < pages.length - 1) newIdx = currentIdx + 1;
+  if (diff < 0 && currentIdx > 0) newIdx = currentIdx - 1;
   if (newIdx !== currentIdx) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
     document.getElementById('page-' + pages[newIdx]).classList.add('active');
-    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
     document.querySelectorAll('.tab-item')[newIdx].classList.add('active');
     document.querySelector('.content').scrollTop = 0;
+    closeAllPopups();
   }
 }, {passive: true});
 </script>
